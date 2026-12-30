@@ -3,11 +3,25 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const parseOrigins = (raw) => {
-  if (!raw) return ['http://localhost:5173'];
-  return raw
-    .split(',')
-    .map((origin) => origin.trim().replace(/\/+$/, ''))
-    .filter(Boolean);
+  const defaults = ['http://localhost:5173'];
+  const configured = raw
+    ? raw
+        .split(',')
+        .map((origin) => origin.trim().replace(/\/+$/, ''))
+        .filter(Boolean)
+    : [];
+
+  const vercelOrigins = [];
+  if (process.env.VERCEL_URL) {
+    vercelOrigins.push(`https://${process.env.VERCEL_URL.replace(/^https?:\/\//, '')}`);
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    vercelOrigins.push(
+      `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.replace(/^https?:\/\//, '')}`
+    );
+  }
+
+  return [...new Set([...defaults, ...configured, ...vercelOrigins])];
 };
 
 export const env = {
