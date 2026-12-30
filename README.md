@@ -16,9 +16,9 @@ A modern, responsive **MERN Stack** (MongoDB Atlas, Express.js, React.js, Node.j
 | --- | --- |
 | **Live Deployment (Frontend — Vercel)** | `https://<your-vercel-app>.vercel.app` *(update after deploying)* |
 | **Backend API (Render)** | `https://<your-render-api>.onrender.com/api/v1/health` *(update after deploying)* |
-| **GitHub Repository** | `https://github.com/<your-username>/taskflow` *(update after pushing)* |
+| **GitHub Repository** | `https://github.com/pari6637/taskflow` |
 
-> Replace the three placeholder URLs above once you push to GitHub and deploy on Vercel + Render. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the exact step-by-step guide.
+> Replace the Vercel and Render placeholder URLs above once deployed. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the exact step-by-step guide.
 
 ---
 
@@ -108,7 +108,7 @@ taskflow/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/<your-username>/taskflow.git
+git clone https://github.com/pari6637/taskflow.git
 cd taskflow
 ```
 
